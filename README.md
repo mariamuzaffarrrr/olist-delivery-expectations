@@ -22,7 +22,7 @@ Source: [paste the Kaggle link here]. The raw files are not included in this rep
 *To be added.*
 
 ## Limitations
-*To be added.*
+Survey goes out on delivery or on the estimated date, so some late-order reviews may predate arrival. To be checked with review_answer_timestamp.
 
 ## AI Log
 See [docs/ai_log.md](docs/ai_log.md) for where AI helped and where it was wrong.
