@@ -10,7 +10,7 @@ Every data-cleaning decision goes here: what I found, what I did, and why.
 
 ### order_reviews: more than one review per order
 - **Found:** 547 orders have more than one review (543 with 2, 4 with 3). A plain LEFT JOIN from orders to order_reviews returned 99,992 rows instead of 99,441, so 551 rows were duplicates.
-- **Did:** Created order_reviews_clean, keeping one review per order: the most recent (sql/05_dedupe_reviews.sql). The original table is untouched.
+- **Did:** Created order_reviews_clean, keeping one review per order: the most recent (sql/04_dedupe_reviews.sql). The original table is untouched.
 - **Why:** Duplicate rows would double-count orders in every average and percentage. I kept the latest review because it likely reflects the customer's final opinion.
 - **Impact:** About 0.6% of reviewed orders. Later I'll test other choices (first review, lowest score) to check the conclusions don't depend on this one.
 
