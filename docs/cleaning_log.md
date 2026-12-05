@@ -31,3 +31,10 @@ Every data-cleaning decision goes here: what I found, what I did, and why.
 - **Did:** Kept all of them.
 - **Why:** They look like real bad experiences, not data errors, and they're part of what this project studies.
 - **Impact:** Under 2% of orders. I'll rerun the main test without them to check the conclusions don't depend on them.
+
+### Definition of "late" and small groups
+
+- **Found:** Delivery dates are whole days, so an order can arrive on the promised day (days early = 0). Some comparison groups are also very small (for example 58 late orders in the 21-25 day promise band).
+- **Did:** Counted an order as late only if days early is below 0, so arriving exactly on the promised day counts as on time. Groups under 30 orders are shown but not interpreted.
+- **Why:** The delivery date has no time of day, so "on the promised day" can't be split further. Very small groups give unstable averages.
+- **Impact:** Changing the rule to "0 or below" would move the on-the-promised-day orders into the late group and could change the late vs on-time averages. Worth rerunning as a robustness check.
