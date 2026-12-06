@@ -38,3 +38,10 @@ Every data-cleaning decision goes here: what I found, what I did, and why.
 - **Did:** Counted an order as late only if days early is below 0, so arriving exactly on the promised day counts as on time. Groups under 30 orders are shown but not interpreted.
 - **Why:** The delivery date has no time of day, so "on the promised day" can't be split further. Very small groups give unstable averages.
 - **Impact:** Changing the rule to "0 or below" would move the on-the-promised-day orders into the late group and could change the late vs on-time averages. Worth rerunning as a robustness check.
+
+### Reviews answered before delivery
+
+- **Found:** The survey is sent on delivery or when the promised date passes, so some customers answer while the package is still missing. Of 6,381 late orders, 4,087 (about 64%) were answered before the delivery date, with an average score of 1.63 (81.6% negative). Late orders answered on or after delivery averaged 3.41 (28.3% negative). Only 153 on-time orders were answered before delivery.
+- **Did:** Compared `review_answer_timestamp` with the delivery date by calendar day (`DATE()` on both sides), consistent with `actual_days` and `days_early`. Kept all reviews in the main results, and reran the key tests using only reviews answered on or after delivery (sql/12_after_delivery_only.sql).
+- **Why:** A review written while still waiting reflects the wait, not the delivery experience. It could make the late penalty look bigger.
+- **Impact:** Affects every late vs on-time comparison. Orders answered before delivery are probably the more delayed ones, so the two late groups are not like for like. The recorded delivery date may also be logged late, which would put some reviews in the wrong group.
