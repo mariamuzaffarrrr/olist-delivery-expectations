@@ -23,3 +23,9 @@ Where AI helped, where it was wrong, and how I caught it.
 - **AI said:** At a fixed 20-22 day wait, review scores fell steadily with days late (4.08, 3.65, 2.63, 2.08), so days late is the main driver.
 - **What was wrong:** That table mixed in reviews written before the package arrived. With only reviews answered on or after delivery, the slide flattened (4.08, 3.65, 3.36), and the lateness gaps by wait band shrank by about half to two-thirds.
 - **Fix:** Added a survey-timing check (sql/11_survey_timing.sql) and reran the key tests on after-delivery reviews only (sql/12_after_delivery_only.sql). Findings now report both versions.
+
+### Rewriting Hypothesis 2 to match the results
+
+- **AI said:** Rewrite Hypothesis 2 in the README so it matches the findings (a "cliff" instead of a steady climb).
+- **What was wrong:** Changing a hypothesis after seeing the results makes it impossible to be wrong. The original hypothesis should stay, with the result recorded next to it.
+- **Fix:** Restored the original wording in the Hypotheses section, moved the verdicts (supported, partly supported) to the Findings section, and listed new observations under "Exploratory".
