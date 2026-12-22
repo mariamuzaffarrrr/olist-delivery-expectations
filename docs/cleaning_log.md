@@ -53,3 +53,17 @@ Every data-cleaning decision goes here: what I found, what I did, and why.
 - **Why:** Bands overlapped only just, so the gap needed a direct test.
 - **Impact:** The 15-day split was chosen after seeing the band averages, which makes a "real" result less trustworthy than 95% suggests. The short group also arrived only 1-3 days early, unlike most others. Rechecked at other wait lengths (sql/16_short_vs_rest_other_waits.sql).
 - **Result of recheck (sql/16_short_vs_rest_other_waits.sql):** The gap was positive at every wait length tested: 0.149 (12-14 days, range 0.010 to 0.287), 0.123 (9-11 days, range 0.046 to 0.199) and 0.067 (6-8 days, range 0.028 to 0.107). No range includes 0, so the gap is probably not a fluke, but it is small. The 15-day cut-off was still chosen after seeing the data and was not rechecked at other cut-offs.
+
+### Padding scenario assumptions
+
+- **Found:** Estimating what padding promised dates would change requires assuming how customers and sellers react.
+- **Did:** Added 0 to 14 days to every promised date and counted how many orders would still be late (sql/17_padding_scenarios.sql). Actual delivery dates were left unchanged.
+- **Why:** The data has no sales, conversion or seller-behavior information, so the scenario can only change the promise and nothing else.
+- **Impact:** Results show the best case. In practice, longer promises might lower sales, and sellers might deliver more slowly if they know the promise is longer. Only the 95,823 delivered, reviewed orders are included.
+
+### Padding impact on review scores
+
+- **Found:** Adding days to promised dates would turn some late orders into on-time orders (sql/17_padding_scenarios.sql): 1,852 at +3 days, 3,600 at +7 days and 5,046 at +14 days, out of 6,381 late orders.
+- **Did:** Estimated the change in average review score by giving each rescued order the average gain of on-time over late orders in the same wait band, using the all-reviews gap (high) and the after-delivery-only gap (low) (sql/18_padding_review_impact.sql).
+- **Why:** The data cannot show how customers would really react to a longer promise, so this is a rough range, not a forecast.
+- **Impact:** Assumes rescued orders would score like on-time orders, and uses band-average gaps that may overstate the gain for slightly late orders. Excludes any effect on sales or on when surveys are sent.
