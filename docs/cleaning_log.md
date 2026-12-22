@@ -67,3 +67,4 @@ Every data-cleaning decision goes here: what I found, what I did, and why.
 - **Did:** Estimated the change in average review score by giving each rescued order the average gain of on-time over late orders in the same wait band, using the all-reviews gap (high) and the after-delivery-only gap (low) (sql/18_padding_review_impact.sql).
 - **Why:** The data cannot show how customers would really react to a longer promise, so this is a rough range, not a forecast.
 - **Impact:** Assumes rescued orders would score like on-time orders, and uses band-average gaps that may overstate the gain for slightly late orders. Excludes any effect on sales or on when surveys are sent.
+- **Result (sql/18_padding_review_impact.sql):** Estimated gain in average review score: 0.011 to 0.026 at +3 days, 0.021 to 0.053 at +7 days and 0.028 to 0.078 at +14 days. Rescued counts matched sql/17 exactly.
